@@ -1,0 +1,193 @@
+### NestJS API Examples
+### Base URL
+@baseUrl = http://localhost:3000/api/v1
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Welcome Message
+GET {{baseUrl}}
+
+### ========================================
+### AUTHENTICATION
+### ========================================
+
+### Register new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "username": "testuser",
+  "password": "password123",
+  "firstName": "Test",
+  "lastName": "User"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Login as Admin (from seed data)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### Get current user profile (requires authentication)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get current user data
+GET {{baseUrl}}/auth/me
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### ========================================
+### USERS (Admin/Moderator only)
+### ========================================
+
+### Get all users (Admin/Moderator only)
+GET {{baseUrl}}/users?page=1&limit=10
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get user by ID
+GET {{baseUrl}}/users/USER_ID_HERE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Update user (Admin only)
+PATCH {{baseUrl}}/users/USER_ID_HERE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Name",
+  "isActive": true
+}
+
+### Delete user (Admin only)
+DELETE {{baseUrl}}/users/USER_ID_HERE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### ========================================
+### POSTS
+### ========================================
+
+### Get all posts (public)
+GET {{baseUrl}}/posts?page=1&limit=10
+
+### Get published posts only
+GET {{baseUrl}}/posts?published=true
+
+### Get draft posts only
+GET {{baseUrl}}/posts?published=false
+
+### Get post by ID (public)
+GET {{baseUrl}}/posts/POST_ID_HERE
+
+### Create new post (requires authentication)
+POST {{baseUrl}}/posts
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "My New Post",
+  "content": "This is the content of my new post.",
+  "published": true
+}
+
+### Get my posts (requires authentication)
+GET {{baseUrl}}/posts/my-posts?page=1&limit=10
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Update post (author/admin/moderator only)
+PATCH {{baseUrl}}/posts/POST_ID_HERE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Updated Post Title",
+  "content": "Updated content",
+  "published": true
+}
+
+### Delete post (author/admin/moderator only)
+DELETE {{baseUrl}}/posts/POST_ID_HERE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### ========================================
+### EXAMPLES WITH SEED DATA
+### ========================================
+
+### Login as admin (use this token for admin operations)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### Login as regular user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "user123"
+}
+
+### ========================================
+### ERROR EXAMPLES
+### ========================================
+
+### Invalid login credentials
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "invalid@example.com",
+  "password": "wrongpassword"
+}
+
+### Access protected route without token
+GET {{baseUrl}}/auth/profile
+
+### Invalid token
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer invalid_token_here
+
+### Validation error - missing required fields
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "password": "123"
+}
+
+### ========================================
+### NOTES
+### ========================================
+
+# 1. Replace YOUR_JWT_TOKEN_HERE with actual JWT token from login response
+# 2. Replace USER_ID_HERE and POST_ID_HERE with actual IDs
+# 3. Use the seed data credentials for testing:
+#    - Admin: admin@example.com / admin123
+#    - User: user@example.com / user123
+# 4. All responses are wrapped in a standard format:
+#    {
+#      "success": true,
+#      "data": {...},
+#      "timestamp": "2024-01-01T00:00:00.000Z",
+#      "path": "/api/v1/endpoint"
+#    }
+
